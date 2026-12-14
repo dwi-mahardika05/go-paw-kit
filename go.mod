@@ -1,3 +1,3 @@
-module gitlab.com/pawbytes/pawcore-mcr/kit
+module gitlab.com/pawbytes/kit
 
 go 1.26.11
