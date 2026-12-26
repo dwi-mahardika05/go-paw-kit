@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"gitlab.com/pawbytes/go-paw-kit/apperr"
+	"gitlab.com/pawbytes/go-paw-kit/cors"
 	"gitlab.com/pawbytes/go-paw-kit/httpx"
 	"gitlab.com/pawbytes/go-paw-kit/logger"
 )
@@ -108,29 +109,12 @@ func SecureHeaders(next http.Handler) http.Handler {
 	})
 }
 
-// CORS allows exactly the listed origins (no wildcard), with credentials.
+// CORS allows exactly the listed origins (no wildcard), with credentials. Use package cors
+// for more options.
 func CORS(origins ...string) Middleware {
-	return func(next http.Handler) http.Handler {
-		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			w.Header().Add("Vary", "Origin")
-			o := r.Header.Get("Origin")
-			if o == "" || !slices.Contains(origins, o) {
-				next.ServeHTTP(w, r)
-				return
-			}
-			h := w.Header()
-			h.Set("Access-Control-Allow-Origin", o)
-			h.Set("Access-Control-Allow-Credentials", "true")
-			if r.Method == http.MethodOptions && r.Header.Get("Access-Control-Request-Method") != "" {
-				h.Set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE")
-				h.Set("Access-Control-Allow-Headers", "Authorization, Content-Type")
-				h.Set("Access-Control-Max-Age", "600")
-				w.WriteHeader(http.StatusNoContent)
-				return
-			}
-			next.ServeHTTP(w, r)
-		})
-	}
+	origins = slices.DeleteFunc(slices.Clone(origins), func(o string) bool { return o == "*" })
+	mw, _ := cors.New(cors.Config{Origins: origins, Credentials: true}) // cannot fail without "*"
+	return mw
 }
 
 // BodyLimit caps request bodies; give upload routes their own larger limit.
