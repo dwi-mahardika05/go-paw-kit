@@ -1,6 +1,6 @@
 # go-paw-kit
 
-Helper Go bersama untuk service Paw. Modul: `gitlab.com/pawbytes/go-paw-kit`. Hanya pakai standard library.
+Helper Go bersama untuk service Paw. Modul: `gitlab.com/pawbytes/go-paw-kit`. Modul inti hanya pakai standard library.
 
 | Paket | Isi |
 |---|---|
@@ -18,6 +18,22 @@ Helper Go bersama untuk service Paw. Modul: `gitlab.com/pawbytes/go-paw-kit`. Ha
 | `retry` | backoff + jitter |
 | `health` | liveness dan readiness |
 | `paginate` | `page` / `per_page` |
+| `jwt` | sign/verify HS256 dan EdDSA |
+| `auth` | Bearer token, cek role dan permission |
+| `cors` | CORS dengan allowlist |
+| `idempotency` | header `Idempotency-Key` (store in-memory hanya untuk satu instance) |
+| `worker` | worker pool dan job berkala |
+| `concurrency` | `ForEach`/`Map` berbatas, `KeyedMutex`, `SingleFlight` |
+| `cache` | interface Get/Set/Delete, in-memory |
+| `db` | pool, reader/writer, `WithTx`, mapping error |
+| `validate` | validasi per field |
+
+Modul terpisah (punya dependency sendiri):
+
+| Modul | Isi |
+|---|---|
+| `cache/redis` | implementasi cache dengan Redis |
+| `grpcx` | server gRPC: recovery, logging, health, auth |
 
 ## Contoh
 
@@ -51,6 +67,14 @@ Kit ini membantu, **bukan** jaminan aman.
 | A10 SSRF | `safehttp` | allowlist domain kalau bisa |
 
 A04, A06 (jalankan `govulncheck ./...`) dan A08 tidak bisa diselesaikan oleh library.
+
+## Modul terpisah
+
+Jalankan `go mod tidy` sekali di `cache/redis` dan `grpcx` (membuat `go.sum`), lalu commit hasilnya.
+`go test ./...` di root tidak ikut mengetes keduanya, jadi jalankan di foldernya masing-masing.
+Test Redis butuh server: `REDIS_ADDR=localhost:6379 go test ./...`.
+
+Tag rilis: `v0.2.0`, `cache/redis/v0.2.0`, `grpcx/v0.2.0`.
 
 ## Publish
 
