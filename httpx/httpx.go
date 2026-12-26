@@ -30,7 +30,11 @@ func Error(w http.ResponseWriter, r *http.Request, err error) {
 	if e.Status >= 500 {
 		logger.FromContext(r.Context()).Error("request failed", "error", e.Error())
 	}
-	JSON(w, e.Status, map[string]string{"code": e.Code, "message": e.Message})
+	body := map[string]any{"code": e.Code, "message": e.Message}
+	if len(e.Fields) > 0 {
+		body["fields"] = e.Fields
+	}
+	JSON(w, e.Status, body)
 }
 
 // Decode reads exactly one JSON value, rejecting unknown fields and oversized bodies.

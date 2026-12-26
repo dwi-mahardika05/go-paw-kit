@@ -12,6 +12,8 @@ type Error struct {
 	Code    string // stable, machine readable
 	Message string // safe to show to the client
 	Err     error  // internal cause, only for logs
+	// Fields holds per-field messages for validation errors; they are sent to the client.
+	Fields map[string]string
 }
 
 func (e *Error) Error() string {
