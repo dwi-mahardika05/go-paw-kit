@@ -35,6 +35,11 @@ Modul terpisah (punya dependency sendiri):
 | `cache/redis` | implementasi cache dengan Redis |
 | `grpcx` | server gRPC: recovery, logging, health, auth |
 
+## Kebutuhan
+
+Go **1.26.11 atau lebih baru** (sesuai `go.mod`; cek dengan `go version`). Ini library, jadi tidak
+perlu di-build per OS: dikompilasi bersama service yang meng-import-nya.
+
 ## Contoh
 
 ```go
