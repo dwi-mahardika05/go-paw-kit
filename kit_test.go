@@ -12,13 +12,13 @@ import (
 	"testing"
 	"time"
 
-	"gitlab.com/pawbytes/go-paw-kit/apperr"
-	"gitlab.com/pawbytes/go-paw-kit/config"
-	"gitlab.com/pawbytes/go-paw-kit/httpx"
-	"gitlab.com/pawbytes/go-paw-kit/middleware"
-	"gitlab.com/pawbytes/go-paw-kit/retry"
-	"gitlab.com/pawbytes/go-paw-kit/safehttp"
-	"gitlab.com/pawbytes/go-paw-kit/security"
+	"github.com/dwi-mahardika05/go-paw-kit/apperr"
+	"github.com/dwi-mahardika05/go-paw-kit/config"
+	"github.com/dwi-mahardika05/go-paw-kit/httpx"
+	"github.com/dwi-mahardika05/go-paw-kit/middleware"
+	"github.com/dwi-mahardika05/go-paw-kit/retry"
+	"github.com/dwi-mahardika05/go-paw-kit/safehttp"
+	"github.com/dwi-mahardika05/go-paw-kit/security"
 )
 
 func TestConfig(t *testing.T) {

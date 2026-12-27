@@ -1,6 +1,6 @@
 # go-paw-kit
 
-Helper Go bersama untuk service Paw. Modul: `gitlab.com/pawbytes/go-paw-kit`. Modul inti hanya pakai standard library.
+Helper Go bersama untuk service Paw. Modul: `github.com/dwi-mahardika05/go-paw-kit`. Modul inti hanya pakai standard library.
 
 | Paket | Isi |
 |---|---|
@@ -85,11 +85,11 @@ Tag rilis: `v0.2.0`, `cache/redis/v0.2.0`, `grpcx/v0.2.0`.
 
 ```bash
 git init && git add . && git commit -m "go-paw-kit v0.1.0"
-git remote add origin https://gitlab.com/pawbytes/go-paw-kit.git
+git remote add origin https://github.com/dwi-mahardika05/go-paw-kit.git
 git push -u origin HEAD
 git tag v0.1.0 && git push origin v0.1.0
 ```
 
-Kalau repo-nya private: `go env -w GOPRIVATE=gitlab.com/pawbytes` dan pastikan git sudah punya akses ke GitLab.
+Kalau repo-nya private: `go env -w GOPRIVATE=github.com/dwi-mahardika05` dan pastikan git sudah punya akses ke GitLab.
 
-Modul lama `gitlab.com/pawbytes/kit` berganti nama, jadi project yang sudah memakainya (mis. go-pawcore) perlu ganti import.
+Modul lama `github.com/dwi-mahardika05/kit` berganti nama, jadi project yang sudah memakainya (mis. go-pawcore) perlu ganti import.

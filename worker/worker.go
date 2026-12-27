@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"gitlab.com/pawbytes/go-paw-kit/lifecycle"
+	"github.com/dwi-mahardika05/go-paw-kit/lifecycle"
 )
 
 var (

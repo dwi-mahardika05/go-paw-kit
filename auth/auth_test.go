@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"gitlab.com/pawbytes/go-paw-kit/jwt"
+	"github.com/dwi-mahardika05/go-paw-kit/jwt"
 )
 
 func TestMiddleware(t *testing.T) {

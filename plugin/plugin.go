@@ -38,8 +38,8 @@ import (
 	"syscall"
 	"time"
 
-	"gitlab.com/pawbytes/go-paw-kit/lifecycle"
-	"gitlab.com/pawbytes/go-paw-kit/logger"
+	"github.com/dwi-mahardika05/go-paw-kit/lifecycle"
+	"github.com/dwi-mahardika05/go-paw-kit/logger"
 )
 
 // Environment the host gives a plugin. Nothing else of the host's environment is passed on.

@@ -10,9 +10,9 @@ import (
 	"net/http"
 	"time"
 
-	"gitlab.com/pawbytes/go-paw-kit/apperr"
-	"gitlab.com/pawbytes/go-paw-kit/lifecycle"
-	"gitlab.com/pawbytes/go-paw-kit/logger"
+	"github.com/dwi-mahardika05/go-paw-kit/apperr"
+	"github.com/dwi-mahardika05/go-paw-kit/lifecycle"
+	"github.com/dwi-mahardika05/go-paw-kit/logger"
 )
 
 // MaxBody is the largest JSON body Decode accepts.

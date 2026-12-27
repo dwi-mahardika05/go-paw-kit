@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"time"
 
-	"gitlab.com/pawbytes/go-paw-kit/httpx"
-	"gitlab.com/pawbytes/go-paw-kit/logger"
+	"github.com/dwi-mahardika05/go-paw-kit/httpx"
+	"github.com/dwi-mahardika05/go-paw-kit/logger"
 )
 
 type Check func(context.Context) error

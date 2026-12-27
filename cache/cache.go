@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"gitlab.com/pawbytes/go-paw-kit/concurrency"
+	"github.com/dwi-mahardika05/go-paw-kit/concurrency"
 )
 
 // ErrNotFound means the key is absent or expired. Any other error means the cache failed.

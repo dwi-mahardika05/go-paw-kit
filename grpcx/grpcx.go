@@ -19,10 +19,10 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
-	"gitlab.com/pawbytes/go-paw-kit/apperr"
-	"gitlab.com/pawbytes/go-paw-kit/auth"
-	"gitlab.com/pawbytes/go-paw-kit/lifecycle"
-	"gitlab.com/pawbytes/go-paw-kit/logger"
+	"github.com/dwi-mahardika05/go-paw-kit/apperr"
+	"github.com/dwi-mahardika05/go-paw-kit/auth"
+	"github.com/dwi-mahardika05/go-paw-kit/lifecycle"
+	"github.com/dwi-mahardika05/go-paw-kit/logger"
 )
 
 type Options struct {

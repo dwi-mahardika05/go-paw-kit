@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"gitlab.com/pawbytes/go-paw-kit/httpx"
+	"github.com/dwi-mahardika05/go-paw-kit/httpx"
 )
 
 func TestValidator(t *testing.T) {

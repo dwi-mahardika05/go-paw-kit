@@ -7,7 +7,7 @@ import (
 	"errors"
 	"testing"
 
-	"gitlab.com/pawbytes/go-paw-kit/apperr"
+	"github.com/dwi-mahardika05/go-paw-kit/apperr"
 )
 
 type fake struct{ commits, rollbacks int }

@@ -13,7 +13,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"gitlab.com/pawbytes/go-paw-kit/apperr"
+	"github.com/dwi-mahardika05/go-paw-kit/apperr"
 )
 
 type Validator struct{ fields map[string]string }

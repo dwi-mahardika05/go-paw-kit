@@ -9,7 +9,7 @@ import (
 
 	goredis "github.com/redis/go-redis/v9"
 
-	"gitlab.com/pawbytes/go-paw-kit/cache"
+	"github.com/dwi-mahardika05/go-paw-kit/cache"
 )
 
 // Needs a Redis server: REDIS_ADDR=localhost:6379 go test ./...

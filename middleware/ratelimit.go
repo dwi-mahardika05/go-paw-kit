@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"gitlab.com/pawbytes/go-paw-kit/apperr"
-	"gitlab.com/pawbytes/go-paw-kit/httpx"
+	"github.com/dwi-mahardika05/go-paw-kit/apperr"
+	"github.com/dwi-mahardika05/go-paw-kit/httpx"
 )
 
 type bucket struct {

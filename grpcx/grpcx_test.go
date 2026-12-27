@@ -15,8 +15,8 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/grpc/test/bufconn"
 
-	"gitlab.com/pawbytes/go-paw-kit/apperr"
-	"gitlab.com/pawbytes/go-paw-kit/auth"
+	"github.com/dwi-mahardika05/go-paw-kit/apperr"
+	"github.com/dwi-mahardika05/go-paw-kit/auth"
 )
 
 func TestError(t *testing.T) {
