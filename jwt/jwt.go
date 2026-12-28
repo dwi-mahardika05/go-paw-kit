@@ -37,7 +37,11 @@ type Claims struct {
 	ExpiresAt   int64    `json:"exp,omitempty"`
 	Roles       []string `json:"roles,omitempty"`
 	Permissions []string `json:"permissions,omitempty"`
+	Scope       string   `json:"scope,omitempty"` // space separated (RFC 8693)
 }
+
+// Scopes splits the scope claim.
+func (c Claims) Scopes() []string { return strings.Fields(c.Scope) }
 
 // Audience accepts both forms allowed by RFC 7519: a string or a list.
 type Audience []string

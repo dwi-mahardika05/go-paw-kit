@@ -55,6 +55,14 @@ type Loader struct{ errs []error }
 
 func New() *Loader { return &Loader{} }
 
+// Add records a problem found by the service's own checks, so Err reports it with the rest.
+// Do not put secret values in the message.
+func (l *Loader) Add(err error) {
+	if err != nil {
+		l.errs = append(l.errs, err)
+	}
+}
+
 // Err returns every problem found so far, or nil.
 func (l *Loader) Err() error { return errors.Join(l.errs...) }
 
