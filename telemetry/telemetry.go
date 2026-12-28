@@ -1,6 +1,6 @@
 // Package telemetry is a tiny, dependency-free metrics registry that serves the Prometheus
-// text exposition format. It covers what this service needs (RPC counts, latency, pool
-// gauges); swap it for the Prometheus client library if you outgrow it.
+// text exposition format. It covers RPC and HTTP counts, latency and custom gauges;
+// traces live in the separate tracing module; swap it for the Prometheus client library if you outgrow it.
 package telemetry
 
 import (
@@ -31,6 +31,7 @@ type Registry struct {
 	durations  map[string]*histogram
 	collectors []func(w io.Writer)
 	app        string
+	http       httpStats
 }
 
 var invalidChars = regexp.MustCompile(`[^a-z0-9_]`)
@@ -118,6 +119,7 @@ func (r *Registry) ServeHTTP(w http.ResponseWriter, _ *http.Request) {
 		fmt.Fprintf(w, "%s_sum{method=\"%s\"} %g\n", dur, esc(m), h.sum)
 		fmt.Fprintf(w, "%s_count{method=\"%s\"} %d\n", dur, esc(m), h.n)
 	}
+	r.writeHTTP(w)
 	collectors := append([]func(io.Writer){}, r.collectors...)
 	r.mu.Unlock()
 	for _, c := range collectors {
