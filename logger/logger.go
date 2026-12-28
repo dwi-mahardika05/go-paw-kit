@@ -16,6 +16,9 @@ type Config struct {
 	Level   string    // debug, info, warn or error (default info)
 	Format  string    // "json" (default) or "text"
 	Output  io.Writer // default os.Stderr
+	// ContextAttrs adds attributes taken from the context of each record, for example a trace
+	// id. It only sees the context of the *Context methods (InfoContext, ErrorContext, ...).
+	ContextAttrs func(context.Context) []slog.Attr
 }
 
 // New builds a logger. Attributes whose key looks sensitive (password, secret, token,
@@ -35,11 +38,35 @@ func New(c Config) *slog.Logger {
 	if strings.EqualFold(c.Format, "text") {
 		h = slog.NewTextHandler(out, opts)
 	}
+	if c.ContextAttrs != nil {
+		h = contextHandler{h, c.ContextAttrs}
+	}
 	l := slog.New(h)
 	if c.Service != "" {
 		l = l.With("service", c.Service)
 	}
 	return l
+}
+
+type contextHandler struct {
+	slog.Handler
+	attrs func(context.Context) []slog.Attr
+}
+
+func (h contextHandler) Handle(ctx context.Context, r slog.Record) error {
+	if extra := h.attrs(ctx); len(extra) > 0 {
+		r = r.Clone()
+		r.AddAttrs(extra...)
+	}
+	return h.Handler.Handle(ctx, r)
+}
+
+func (h contextHandler) WithAttrs(a []slog.Attr) slog.Handler {
+	return contextHandler{h.Handler.WithAttrs(a), h.attrs}
+}
+
+func (h contextHandler) WithGroup(n string) slog.Handler {
+	return contextHandler{h.Handler.WithGroup(n), h.attrs}
 }
 
 var sensitiveExact = map[string]bool{
