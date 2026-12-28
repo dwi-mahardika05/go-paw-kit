@@ -66,10 +66,15 @@ func NewServer(addr string, h http.Handler) *http.Server {
 	}
 }
 
-// Register hands srv to the lifecycle manager.
+// Register hands srv to the lifecycle manager. It serves HTTPS when srv.TLSConfig is set (see
+// package tlsx).
 func Register(m *lifecycle.Manager, name string, srv *http.Server) {
 	m.Server(name, func() error {
-		if err := srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
+		serve := srv.ListenAndServe
+		if srv.TLSConfig != nil {
+			serve = func() error { return srv.ListenAndServeTLS("", "") }
+		}
+		if err := serve(); !errors.Is(err, http.ErrServerClosed) {
 			return err
 		}
 		return nil
