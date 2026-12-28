@@ -95,18 +95,36 @@ func Recover(next http.Handler) http.Handler {
 	})
 }
 
-// SecureHeaders sets headers suited to a JSON API. Pages with their own assets (Swagger UI)
-// need a looser Content-Security-Policy set by their handler.
+// Headers configures SecureHeadersWith.
+type Headers struct {
+	CSP  string // Content-Security-Policy; default: nothing may load (JSON API)
+	HSTS bool   // send Strict-Transport-Security; only for services reached over HTTPS
+}
+
+// SecureHeadersWith sets the usual security headers.
+func SecureHeadersWith(c Headers) Middleware {
+	if c.CSP == "" {
+		c.CSP = "default-src 'none'; frame-ancestors 'none'"
+	}
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			h := w.Header()
+			h.Set("X-Content-Type-Options", "nosniff")
+			h.Set("X-Frame-Options", "DENY")
+			h.Set("Referrer-Policy", "no-referrer")
+			h.Set("Content-Security-Policy", c.CSP)
+			if c.HSTS {
+				h.Set("Strict-Transport-Security", "max-age=31536000")
+			}
+			next.ServeHTTP(w, r)
+		})
+	}
+}
+
+// SecureHeaders sets headers suited to a JSON API served over HTTPS. Pages with their own assets
+// (Swagger UI) need another Content-Security-Policy: use SecureHeadersWith.
 func SecureHeaders(next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		h := w.Header()
-		h.Set("X-Content-Type-Options", "nosniff")
-		h.Set("X-Frame-Options", "DENY")
-		h.Set("Referrer-Policy", "no-referrer")
-		h.Set("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
-		h.Set("Strict-Transport-Security", "max-age=31536000")
-		next.ServeHTTP(w, r)
-	})
+	return SecureHeadersWith(Headers{HSTS: true})(next)
 }
 
 // CORS allows exactly the listed origins (no wildcard), with credentials. Use package cors
