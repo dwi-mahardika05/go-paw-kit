@@ -1,7 +1,6 @@
 # go-paw-kit
 
-Shared Go helpers for Paw services. Module: `gitlab.com/pawbytes/go-paw-kit`. The core module uses the
-standard library only.
+Shared Go helpers for Paw services. Module: `github.com/dwi-mahardika05/go-paw-kit` (mirror of `gitlab.com/pawbytes/go-paw-kit`). The core module uses the standard library only.
 
 | Package | Contents |
 |---|---|
@@ -105,6 +104,4 @@ git push origin HEAD
 git tag v0.4.0 && git tag tracing/v0.4.0 && git push origin v0.4.0 tracing/v0.4.0
 ```
 
-If the repository is private: `go env -w GOPRIVATE=gitlab.com/pawbytes` and give git access to GitLab.
-
-The old module `gitlab.com/pawbytes/kit` was renamed, so projects that used it need to change imports.
+If the repository is private: `go env -w GOPRIVATE=github.com/dwi-mahardika05/go-paw-kit` (mirror of `gitlab.com/pawbytes/go-paw-kit`; legacy imports from `gitlab.com/pawbytes/kit` / `gitlab.com/pawbytes/go-paw-kit` should be updated to `github.com/dwi-mahardika05/go-paw-kit`).
